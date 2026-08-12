@@ -25,9 +25,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy installed Python packages from builder
 COPY --from=builder /install /usr/local
 
-# Create non-root user
+# Create non-root user and ensure writable app data directories for SQLite volume mounts
 RUN groupadd -r opentutor && useradd -r -g opentutor -d /app -s /sbin/nologin opentutor \
-    && mkdir -p /app/uploads && chown -R opentutor:opentutor /app
+    && mkdir -p /app/uploads /app/data && chown -R opentutor:opentutor /app
 
 COPY --chown=opentutor:opentutor . .
 
